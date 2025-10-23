@@ -38,7 +38,8 @@ function renderPage(res, link) {
 
 links.forEach((link) => {
   server.get(`/${link.toLowerCase()}`, (req, res) => {
-    renderPage(res, "index");
+    //renderPage(res, "index");
+    res.send("server is live")
   });
 });
 
