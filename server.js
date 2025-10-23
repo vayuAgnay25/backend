@@ -36,12 +36,15 @@ function renderPage(res, link) {
   res.sendFile(path.join(__dirname, `../frontend/${link.toLowerCase()}.html`));
 }
 
-links.forEach((link) => {
-  server.get(`/${link.toLowerCase()}`, (req, res) => {
-    //renderPage(res, "index");
-    res.send("server is live")
-  });
-});
+// links.forEach((link) => {
+//   server.get(`/${link.toLowerCase()}`, (req, res) => {
+//     renderPage(res, "index");
+//   });
+// });
+
+server.post('/',(req,res)=>{
+  res.send("server is live")
+})
 
 // handeling user requests
 
