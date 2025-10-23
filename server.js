@@ -5,13 +5,16 @@ const path = require("path");
 const User = require("./DataBase");
 const bcrypt = require("bcrypt");
 const cryptoJS = require("crypto-js");
-require("dotenv").config();
-const PORT = process.env.PORT;
-const SECRET = process.env.JWT_SECRET;
+const CORS = require('cors')
+
+var corsOptions = {
+  origin: 'https://inkmind-eight.vercel.app',
+  optionsSuccessStatus: 200 // some legacy browsers (IE11, various SmartTVs) choke on 204
+}
 
 server.use(bodyParser.json());
 server.use(bodyParser.urlencoded({ extended: true }));
-server.use(express.static(path.join(__dirname, "../frontend")));
+server.use(CORS(corsOptions));
 
 function encryption(input) {
   return cryptoJS.AES.encrypt(input, SECRET).toString();
@@ -19,32 +22,6 @@ function encryption(input) {
 function decryption(input) {
   return cryptoJS.AES.decrypt(input, SECRET).toString(cryptoJS.enc.Utf8);
 }
-
-const links = [
-  "/",
-  "dashboard",
-  "entries",
-  "gallery",
-  "contacts",
-  "passwords",
-  "login",
-  "home",
-  "signup",
-];
-
-function renderPage(res, link) {
-  res.sendFile(path.join(__dirname, `../frontend/${link.toLowerCase()}.html`));
-}
-
-// links.forEach((link) => {
-//   server.get(`/${link.toLowerCase()}`, (req, res) => {
-//     renderPage(res, "index");
-//   });
-// });
-
-server.post('/',(req,res)=>{
-  res.send("server is live")
-})
 
 // handeling user requests
 
